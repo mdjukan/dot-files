@@ -38,7 +38,6 @@ link() {
 }
 
 link "$DOTFILES/bash/.bash_aliases" "$HOME/.bash_aliases"
-link "$DOTFILES/bash/.profile"      "$HOME/.profile"
 link "$DOTFILES/tmux/.tmux.conf"    "$HOME/.tmux.conf"
 link "$DOTFILES/vim/.vimrc"         "$HOME/.vimrc"
 link "$DOTFILES/vim/.vim"           "$HOME/.vim"

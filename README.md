@@ -22,7 +22,6 @@ before being replaced.
 | Source            | Installed to          | Notes                                  |
 | ----------------- | --------------------- | -------------------------------------- |
 | `bash/.bash_aliases` | `~/.bash_aliases`  | aliases only (`vim`, `ls`, `grep`, ...) |
-| `bash/.profile`   | `~/.profile`          | sources `.bashrc`, user bin paths      |
 | `tmux/.tmux.conf` | `~/.tmux.conf`        | vim-style pane keys, top status bar    |
 | `vim/.vimrc`      | `~/.vimrc`            | dark background                        |
 | `vim/.vim/`       | `~/.vim`              | runtime dir (kept for vim)             |
