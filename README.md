@@ -10,12 +10,8 @@ back in the repo.
 git clone <your-remote-url> ~/dotfiles
 cd ~/dotfiles
 ./install.sh              # symlink configs
-./install.sh --terminal   # optional: apply Ptyxis terminal profile (GNOME)
 exec bash -l              # reload shell
 ```
-
-Anything already at a target path is moved to `~/.dotfiles-backup/<timestamp>/`
-before being replaced.
 
 ## What's included
 
@@ -27,7 +23,7 @@ before being replaced.
 | `vim/.vim/`       | `~/.vim`              | runtime dir (kept for vim)             |
 | `nvim/`           | `~/.config/nvim`      | `init.lua`, custom statusline          |
 | `nvim/colors/idletoes.lua` | (via nvim dir) | Idle Toes colorscheme              |
-| `terminal/ptyxis.dconf` | applied via `--terminal` | Idle Toes palette, Ubuntu Mono 14, 190x46, dark |
+| `terminal/ptyxis.dconf` | applied manually via dconf | Idle Toes palette, Ubuntu Mono 14, 164x39, dark |
 
 ## Requirements
 
@@ -40,7 +36,7 @@ before being replaced.
 
 - `nvim/init.lua` expects the `nvim-treesitter` plugin if present; it loads it
   if available and otherwise starts clean.
-- The terminal profile is not a symlink: it lives in dconf. Re-run
-  `./install.sh --terminal` after changing `terminal/ptyxis.dconf`.
+- The terminal profile is not a symlink: it lives in dconf. Apply it with
+  `dconf load /org/gnome/Ptyxis/ < terminal/ptyxis.dconf`.
 - To re-export terminal settings after tweaking them in Ptyxis:
   `dconf dump /org/gnome/Ptyxis/ > terminal/ptyxis.dconf`
