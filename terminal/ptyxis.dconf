@@ -5,7 +5,7 @@ font-name='Ubuntu Mono Medium 14 @wght=500'
 interface-style='dark'
 profile-uuids=['fe73d9ed2156ce6bcc8bc3236a7c5b95']
 use-system-font=false
-window-size=(uint32 190, uint32 46)
+window-size=(uint32 164, uint32 39)
 
 [Profiles/fe73d9ed2156ce6bcc8bc3236a7c5b95]
 cell-height-scale=1.0

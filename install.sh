@@ -37,7 +37,6 @@ link() {
   echo "linked     $dest -> $src"
 }
 
-link "$DOTFILES/bash/.bashrc"       "$HOME/.bashrc"
 link "$DOTFILES/bash/.bash_aliases" "$HOME/.bash_aliases"
 link "$DOTFILES/bash/.profile"      "$HOME/.profile"
 link "$DOTFILES/tmux/.tmux.conf"    "$HOME/.tmux.conf"
