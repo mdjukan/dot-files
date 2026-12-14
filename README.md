@@ -4,7 +4,7 @@ Terminal, tmux, and vim/neovim configuration. Symlinked into `$HOME` by
 `install.sh`, so edits in this repo are live and edits to the linked files land
 back in the repo.
 
-## Quick start (work laptop)
+## Quick start
 
 ```sh
 git clone <your-remote-url> ~/dotfiles
