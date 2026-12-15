@@ -1,6 +1,29 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 vim.o.background = "dark"
 vim.o.termguicolors = true
 vim.o.laststatus = 2
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.signcolumn = "yes"
+vim.o.splitright = true
+vim.o.splitbelow = true
+
+vim.keymap.set("n", "<C-w>h", "<cmd>wincmd h<cr>", { desc = "Go to left window" })
+vim.keymap.set("n", "<C-w>j", "<cmd>wincmd j<cr>", { desc = "Go to lower window" })
+vim.keymap.set("n", "<C-w>k", "<cmd>wincmd k<cr>", { desc = "Go to upper window" })
+vim.keymap.set("n", "<C-w>l", "<cmd>wincmd l<cr>", { desc = "Go to right window" })
+
+vim.diagnostic.config({
+  virtual_text = { spacing = 2, source = "always" },
+  float = { border = "rounded", source = true },
+  severity_sort = true,
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+})
+vim.lsp.set_log_level("debug")
 
 vim.cmd("syntax enable")
 vim.cmd.colorscheme("idletoes")
@@ -163,3 +186,109 @@ function _G.Statusline()
 end
 
 vim.o.statusline = "%!v:lua.Statusline()"
+
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not vim.uv.fs_stat(lazypath) then
+  vim.fn.system({
+    "git", "clone", "--filter=blob:none", "--branch=stable",
+    "https://github.com/folke/lazy.nvim.git", lazypath,
+  })
+end
+vim.opt.rtp:prepend(lazypath)
+
+require("lazy").setup({
+  {
+    "nvim-tree/nvim-tree.lua",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      vim.g.loaded_netrw = 1
+      vim.g.loaded_netrwPlugin = 1
+      require("nvim-tree").setup({
+        view = { width = 32, side = "left" },
+        renderer = {
+          group_empty = true,
+          indent_markers = { enable = true },
+          icons = {
+            show = { file = false, folder = false, folder_arrow = true, git = false },
+            glyphs = {
+              modified = "*",
+              folder = {
+                arrow_closed = ">",
+                arrow_open = "v",
+                default = "",
+                open = "",
+                empty = "",
+                empty_open = "",
+                symlink = "",
+                symlink_open = "",
+              },
+            },
+          },
+        },
+        filters = { dotfiles = false },
+      })
+      vim.keymap.set("n", "<C-t>", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file tree" })
+      vim.keymap.set("n", "<leader>o", "<cmd>NvimTreeFocus<CR>", { desc = "Focus file tree" })
+    end,
+  },
+  {
+    "mason-org/mason.nvim",
+    config = function()
+      require("mason").setup()
+    end,
+  },
+  {
+    "mason-org/mason-lspconfig.nvim",
+    dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
+    config = function()
+      require("mason-lspconfig").setup({
+        ensure_installed = { "clangd" },
+        automatic_enable = false,
+      })
+    end,
+  },
+  {
+    "neovim/nvim-lspconfig",
+    config = function()
+      vim.lsp.config("clangd", {
+        cmd = {
+          "clangd",
+          "--background-index",
+          "--clang-tidy",
+          "--log=verbose",
+          "--pretty",
+          "--header-insertion=iwyu",
+          "--completion-style=detailed",
+        },
+        filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto" },
+        root_markers = {
+          "compile_commands.json", "compile_flags.txt",
+          "CMakeLists.txt", "Makefile", ".git",
+        },
+      })
+      vim.lsp.enable("clangd")
+
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local map = function(lhs, rhs, desc)
+            vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
+          end
+          map("gd", vim.lsp.buf.definition, "Go to definition")
+          map("gD", vim.lsp.buf.declaration, "Go to declaration")
+          map("gi", vim.lsp.buf.implementation, "Go to implementation")
+          map("gy", vim.lsp.buf.type_definition, "Go to type definition")
+          map("gr", vim.lsp.buf.references, "Go to references")
+          map("K", vim.lsp.buf.hover, "Hover documentation")
+          map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+          map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+          map("[d", function() vim.diagnostic.jump({ count = -1 }) end, "Previous diagnostic")
+          map("]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next diagnostic")
+          map("<leader>ld", vim.diagnostic.open_float, "Show diagnostic message")
+          map("<leader>ll", function()
+            vim.cmd.edit(vim.lsp.get_log_path())
+          end, "Open LSP log")
+        end,
+      })
+    end,
+  },
+})
